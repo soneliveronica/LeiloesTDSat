@@ -90,7 +90,38 @@ public class ProdutosDAO {
         return listagem;
     }
 
-    
+        public void venderProduto(int id) {
+        conn = new conectaDAO().connectDB();
+        if (conn == null) {
+            JOptionPane.showMessageDialog(null, "Erro ao vender produto: sem conexão com o banco.");
+            return;
+        }
+
+        String sql = "UPDATE produtos SET status = ? WHERE id = ?";
+
+        try {
+            prep = conn.prepareStatement(sql);
+            prep.setString(1, "Vendido");
+            prep.setInt(2, id);
+
+            int linhasAfetadas = prep.executeUpdate();
+            if (linhasAfetadas > 0) {
+                JOptionPane.showMessageDialog(null, "Produto vendido com sucesso!");
+            } else {
+                JOptionPane.showMessageDialog(null, "Nenhum produto encontrado com o ID informado.");
+            }
+        } catch (SQLException erro) {
+            JOptionPane.showMessageDialog(null, "Erro ao vender produto: " + erro.getMessage());
+        } finally {
+            try {
+                if (prep != null) prep.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                // erro ao fechar recursos
+            }
+        }
+    }
+
     
     
         
